@@ -174,7 +174,10 @@ def pollutant_aqi_correlation(df: pd.DataFrame) -> pd.DataFrame:
         if len(valid) > 10:
             corr = valid["AQI"].corr(valid[p])
             rows.append({"Pollutant": p, "Correlation with AQI": round(corr, 3)})
-    result = pd.DataFrame(rows).sort_values("Correlation with AQI", ascending=False)
+    result = pd.DataFrame(
+    rows,
+    columns=["Pollutant", "Correlation with AQI"]
+).sort_values("Correlation with AQI", ascending=False)
     return result
 
 
